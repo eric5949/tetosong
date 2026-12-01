@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /workspace/eric/tetosong-test
+cd /workspace/eric/tetosong
 # update vocafortunes.
 bash ./makefortune.sh -p Teto
 bash ./makefortune.sh -p Gumi
