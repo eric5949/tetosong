@@ -1,0 +1,19 @@
+name: Update Fortunes
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'  # Sundays at 3AM UTC
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: linux
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y jq
+
+      - name: Update fortunes
+        run: bash automakefortune/automakefortune.sh

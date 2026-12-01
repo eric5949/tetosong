@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
-cd $HOME
-
-# delete old tetosong repo and replace with updated one.
-yes | rm -r tetosong
-git clone git@github.com:eric5949/tetosong.git
-cd tetosong
+cd $GITEA_WORKSPACE
 # update vocafortunes.
-sh ./makefortune.sh -p Teto
-sh ./makefortune.sh -p Gumi
-sh ./makefortune.sh -p Miku
+bash ./makefortune.sh -p Teto
+bash ./makefortune.sh -p Gumi
+bash ./makefortune.sh -p Miku
+
+# check for changes
+if git diff --quiet; then
+    echo "No changes to commit."
+    exit 0
+fi
 
 # commit update
-git add ./*
+git config user.name "gitea-actions[bot]"
+git config user.email "gitea-actions[bot]@users.noreply.gitea.com"
+git add -A
 git commit -m "Automated update of fortune files"
 git push -u origin main
